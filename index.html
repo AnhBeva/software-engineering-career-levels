@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khung Level Software Engineer</title>
+  <meta name="description" content="Bảng tự đánh giá level Software Engineer từ Junior đến Principal, Tech Lead và Solution Architect.">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --panel: rgba(255, 255, 255, 0.78);
+      --panel-solid: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --line: rgba(29, 29, 31, 0.12);
+      --blue: #0071e3;
+      --blue-soft: #e8f2ff;
+      --green: #1f8a5b;
+      --purple: #7356d8;
+      --orange: #b75e0d;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.08);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(0, 113, 227, 0.16), transparent 28rem),
+        radial-gradient(circle at 86% 12%, rgba(45, 180, 125, 0.12), transparent 22rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(180%) blur(22px);
+      background: rgba(245, 245, 247, 0.76);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 76px 20px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      max-width: 880px;
+      font-size: clamp(46px, 7vw, 86px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(18px, 2.1vw, 24px);
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+    }
+
+    .button.primary {
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.75);
+      border-color: var(--line);
+    }
+
+    .hero-card {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+      border-radius: 32px;
+      padding: 22px;
+    }
+
+    .level-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .level-pill {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .level-pill strong { font-size: 15px; }
+    .level-pill span { color: var(--muted); font-size: 14px; }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 22px;
+      margin: 0 0 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 26px 0 12px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .panel.pad {
+      padding: 22px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .map {
+      display: grid;
+      gap: 14px;
+    }
+
+    .path {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .node {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #004a98;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 15px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(29, 29, 31, 0.1);
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #fbfbfd;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    td:first-child, th:first-child {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f2f2f7;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 6px 6px 0;
+    }
+
+    .callout {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #ffffff, #eef6ff);
+      border: 1px solid rgba(0, 113, 227, 0.18);
+    }
+
+    .quiz {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quiz-row {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, minmax(86px, 0.2fr));
+      gap: 8px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .quiz-row .question {
+      font-weight: 650;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #fbfbfd;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .option input { display: none; }
+
+    .option:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .score {
+      display: grid;
+      gap: 10px;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: #111827;
+      color: #fff;
+    }
+
+    .score strong {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .score span { color: rgba(255, 255, 255, 0.72); }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 34px 20px 60px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 52px;
+      }
+
+      .grid.three,
+      .grid.two {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 8px;
+      }
+
+      .quiz-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quiz-row .question {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .level-pill {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">SE Career Levels</div>
+      <div class="nav-links" aria-label="Điều hướng">
+        <a href="#map">Bản đồ</a>
+        <a href="#terms">Thuật ngữ</a>
+        <a href="#levels">Level IC</a>
+        <a href="#roles">Vai trò</a>
+        <a href="#skills">Năng lực</a>
+        <a href="#quiz">Tự đánh giá</a>
+        <a href="#paths">Lộ trình</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Tài liệu tự đánh giá từ Junior trở lên</span>
+      <h1>Biết mình đang ở đâu, và muốn đi như thế nào.</h1>
+      <p class="lead">Một khung nhìn trực quan cho Software Engineer, Senior, Tech Lead và Solution Architect. Tập trung vào phạm vi ảnh hưởng, mức tự chủ, chất lượng kỹ thuật, giao tiếp và tác động thật.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#quiz">Tự đánh giá ngay</a>
+        <a class="button secondary" href="software-engineering-career-levels.md">Xem bản Markdown</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Tóm tắt level">
+      <div class="level-stack">
+        <div class="level-pill"><strong>Junior</strong><span>Làm tốt phần rõ ràng, học nhanh từ phản hồi.</span></div>
+        <div class="level-pill"><strong>Middle</strong><span>Tự xử lý feature vừa phải, phối hợp tốt trong team.</span></div>
+        <div class="level-pill"><strong>Senior</strong><span>Làm chủ bài toán mơ hồ và kéo đến kết quả.</span></div>
+        <div class="level-pill"><strong>Tech Lead</strong><span>Giúp cả team ship đúng hướng và mạnh lên.</span></div>
+        <div class="level-pill"><strong>Architect</strong><span>Thiết kế giải pháp chạy được, vận hành được, có đồng thuận.</span></div>
+      </div>
+    </aside>
+  </header>
+
+  <main>
+    <section id="map">
+      <div class="section-head">
+        <h2>Bản đồ nghề nghiệp</h2>
+        <p class="section-note">Không có một con đường duy nhất. Sau Senior, bạn có thể đi sâu theo kỹ thuật, dẫn dắt team, hoặc thiết kế giải pháp xuyên hệ thống.</p>
+      </div>
+      <div class="panel pad map">
+        <div class="path">
+          <span class="node">Junior</span><span class="arrow">-></span><span class="node">Middle</span><span class="arrow">-></span><span class="node">Senior</span><span class="arrow">-></span><span class="node">Staff</span><span class="arrow">-></span><span class="node">Principal</span>
+        </div>
+        <div class="path">
+          <span class="node">Senior</span><span class="arrow">-></span><span class="node">Tech Lead</span><span class="arrow">-></span><span class="node">Engineering Manager hoặc Staff thiên leadership</span>
+        </div>
+        <div class="path">
+          <span class="node">Senior/Staff</span><span class="arrow">-></span><span class="node">Solution Architect</span><span class="arrow">-></span><span class="node">Principal Architect / Enterprise Architect</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms">
+      <div class="section-head">
+        <h2>Thuật ngữ cần hiểu</h2>
+        <p class="section-note">Dùng tiếng Việt là chính. Thuật ngữ tiếng Anh được giữ lại khi nó đã quá phổ biến trong ngành.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Thuật ngữ</th><th>Cách hiểu dễ đọc</th></tr></thead>
+          <tbody>
+            <tr><td>Tinh thần làm chủ (ownership)</td><td>Không chỉ làm xong phần code, mà kéo việc đến kết quả cuối: rõ trạng thái, rủi ro, người cần biết và bước tiếp theo.</td></tr>
+            <tr><td>Phạm vi ảnh hưởng (scope)</td><td>Vùng mà quyết định của bạn tác động tới: task, feature, service, team, nhiều team hoặc cả tổ chức.</td></tr>
+            <tr><td>Tác động tạo ra (impact)</td><td>Giá trị thực tế: người dùng tốt hơn, hệ thống ổn hơn, team nhanh hơn, chi phí hoặc rủi ro giảm.</td></tr>
+            <tr><td>Người/nhóm liên quan (stakeholder)</td><td>PM, QA, Design, DevOps, Security, khách hàng, quản lý, team khác hoặc vendor.</td></tr>
+            <tr><td>Sản phẩm đầu ra (artifact)</td><td>Code, test, tài liệu thiết kế, sơ đồ kiến trúc, kế hoạch migration, ADR, runbook, risk register.</td></tr>
+            <tr><td>Yêu cầu phi chức năng (NFR)</td><td>Hiệu năng, bảo mật, độ sẵn sàng, khả năng mở rộng, vận hành, chi phí và tuân thủ.</td></tr>
+            <tr><td>Đánh đổi (trade-off)</td><td>Chọn A thì được gì, mất gì; bỏ B thì rủi ro gì. Senior trở lên cần nói rõ được điều này.</td></tr>
+            <tr><td>Kỹ sư cá nhân (IC)</td><td>Individual Contributor: tạo ảnh hưởng chủ yếu bằng chuyên môn kỹ thuật, không trực tiếp quản lý con người.</td></tr>
+            <tr><td>Tech Lead</td><td>Dẫn dắt kỹ thuật và delivery cho một team. Thành công được đo bằng kết quả của team.</td></tr>
+            <tr><td>Solution Architect</td><td>Thiết kế giải pháp tổng thể qua nhiều hệ thống, team và ràng buộc kinh doanh.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="levels">
+      <div class="section-head">
+        <h2>So sánh level IC</h2>
+        <p class="section-note">IC là hướng phát triển chuyên môn kỹ thuật. Càng lên cao, trọng tâm chuyển từ “làm tốt” sang “giúp nhiều người làm đúng việc tốt hơn”.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chiều so sánh</th><th>Junior</th><th>Middle</th><th>Senior</th><th>Staff</th><th>Principal</th></tr></thead>
+          <tbody>
+            <tr><td>Phạm vi ảnh hưởng</td><td>Task nhỏ, bug, phần việc rõ.</td><td>Feature hoặc component.</td><td>Service, system hoặc luồng nghiệp vụ quan trọng.</td><td>Một mảng sản phẩm, nhiều service, nhiều team.</td><td>Cấp tổ chức, nền tảng, chiến lược dài hạn.</td></tr>
+            <tr><td>Mức tự chủ</td><td>Cần hướng dẫn thường xuyên.</td><td>Tự làm phần rõ ràng, hỏi khi mơ hồ.</td><td>Tự làm rõ bài toán, đề xuất hướng đi.</td><td>Tạo hướng đi cho nhiều người.</td><td>Định hình chiến lược và nguyên tắc kỹ thuật.</td></tr>
+            <tr><td>Độ mơ hồ</td><td>Thấp.</td><td>Vừa.</td><td>Cao.</td><td>Rất cao.</td><td>Rất cao, thường gắn với business và tổ chức.</td></tr>
+            <tr><td>Thời gian nhìn trước</td><td>Vài ngày đến một sprint.</td><td>Một sprint đến một tháng.</td><td>Một quý.</td><td>Nửa năm đến một năm.</td><td>Một đến nhiều năm.</td></tr>
+            <tr><td>Sản phẩm đầu ra</td><td>Code đúng yêu cầu, test cơ bản.</td><td>Feature hoàn chỉnh, test tốt.</td><td>Thiết kế, kế hoạch, code, review, tài liệu vận hành.</td><td>Chiến lược kỹ thuật, roadmap, chuẩn chung.</td><td>Nguyên tắc kiến trúc, nền tảng, định hướng tổ chức.</td></tr>
+            <tr><td>Kèm cặp</td><td>Nhận hướng dẫn.</td><td>Hỗ trợ Junior.</td><td>Chủ động mentor Junior/Middle.</td><td>Phát triển Senior.</td><td>Phát triển Staff/Lead/Architect.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="section-head">
+        <h2>Senior, Tech Lead và Solution Architect</h2>
+        <p class="section-note">Ba vai trò này thường giao nhau, nhưng tiêu chí thành công khác nhau.</p>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <span class="tag">Senior Engineer</span>
+          <h3>Làm chủ bài toán kỹ thuật</h3>
+          <p class="muted">Tập trung vào thiết kế đúng, code bền, rủi ro rõ, giao tiếp sớm và nâng chất lượng team qua review/mentoring.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Tech Lead</span>
+          <h3>Nhân hệ số cho team</h3>
+          <p class="muted">Tập trung vào direction, delivery, phân việc, unblock, coaching và tránh biến mình thành nút cổ chai.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Solution Architect</span>
+          <h3>Cầu nối giải pháp</h3>
+          <p class="muted">Tập trung vào NFR, chi phí, bảo mật, vận hành, stakeholder, build-vs-buy và khả năng handoff cho team.</p>
+        </article>
+      </div>
+      <h3>Bảng so sánh vai trò</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chiều so sánh</th><th>Senior Engineer</th><th>Tech Lead</th><th>Solution Architect</th></tr></thead>
+          <tbody>
+            <tr><td>Câu hỏi chính</td><td>Bài toán này nên được giải thế nào cho đúng và bền?</td><td>Team nên làm gì, làm thế nào, ai cần được nâng lên?</td><td>Giải pháp nào chạy được, mua được, vận hành được và được đồng thuận?</td></tr>
+            <tr><td>Phạm vi</td><td>Một service, system hoặc dự án quan trọng.</td><td>Một team 3-10 người, delivery và chất lượng kỹ thuật.</td><td>Nhiều hệ thống, team, vendor và stakeholder.</td></tr>
+            <tr><td>Thành công</td><td>Kết quả phần mình làm chủ và chất lượng team được nâng lên.</td><td>Team ship đúng thứ, đúng chất lượng, người trong team phát triển.</td><td>Giải pháp end-to-end khả thi, chi phí hợp lý, rủi ro rõ, vận hành được.</td></tr>
+            <tr><td>Mức code</td><td>Vẫn code nhiều, nhưng không chỉ code.</td><td>Code ít hơn, tập trung unblock, review, direction.</td><td>Code rất ít, chủ yếu spike/prototype khi cần chứng minh hướng.</td></tr>
+            <tr><td>Rủi ro lớn</td><td>Chỉ làm coder mạnh, không nâng phạm vi ảnh hưởng.</td><td>Ôm hết việc, biến mình thành nút cổ chai.</td><td>Vẽ kiến trúc đẹp nhưng không ship được hoặc không ai vận hành nổi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <h2>So sánh đa chiều năng lực</h2>
+        <p class="section-note">Dùng các bảng này để soi mình theo từng chiều, không chỉ soi theo title.</p>
+      </div>
+
+      <h3>Kỹ thuật và chất lượng</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Năng lực</th><th>Junior</th><th>Middle</th><th>Senior</th><th>Staff/Principal</th><th>Tech Lead</th><th>Solution Architect</th></tr></thead>
+          <tbody>
+            <tr><td>Code</td><td>Viết được phần nhỏ theo mẫu.</td><td>Viết feature sạch, có test.</td><td>Thiết kế code dễ bảo trì, giảm rủi ro hệ thống.</td><td>Định hình chuẩn kỹ thuật cho nhiều team.</td><td>Code phần quan trọng, tránh ôm việc.</td><td>Chỉ code spike khi cần chứng minh hướng.</td></tr>
+            <tr><td>Testing</td><td>Biết viết test cơ bản.</td><td>Test đủ cho feature.</td><td>Chọn chiến lược test phù hợp rủi ro.</td><td>Đặt chuẩn chất lượng và test strategy.</td><td>Đảm bảo team không coi test là việc phụ.</td><td>Đưa testability và vận hành vào thiết kế.</td></tr>
+            <tr><td>Thiết kế hệ thống</td><td>Hiểu phần mình chạm vào.</td><td>Thiết kế component nhỏ.</td><td>Thiết kế service/system có failure mode rõ.</td><td>Thiết kế cấp domain/nền tảng.</td><td>Chọn hướng đủ tốt để team ship.</td><td>Thiết kế end-to-end qua hệ thống, vendor, dữ liệu.</td></tr>
+            <tr><td>Nợ kỹ thuật</td><td>Nhận biết vấn đề đơn giản.</td><td>Sửa khi có cơ hội.</td><td>Ưu tiên theo rủi ro và chi phí.</td><td>Tạo chương trình cải thiện dài hạn.</td><td>Cân bằng delivery và sức khỏe hệ thống.</td><td>Đưa nợ vận hành, bảo mật, chi phí vào quyết định.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Tự chủ, giao tiếp và vận hành</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Năng lực</th><th>Junior</th><th>Middle</th><th>Senior</th><th>Staff/Principal</th><th>Tech Lead</th><th>Solution Architect</th></tr></thead>
+          <tbody>
+            <tr><td>Nhận việc</td><td>Cần task rõ.</td><td>Tự chia nhỏ feature.</td><td>Biến mục tiêu mơ hồ thành kế hoạch.</td><td>Tạo bài toán đúng cho nhiều team.</td><td>Biến mục tiêu team thành hướng đi.</td><td>Biến vấn đề kinh doanh thành giải pháp khả thi.</td></tr>
+            <tr><td>Khi bị block</td><td>Báo người hướng dẫn.</td><td>Tự tìm vài hướng, hỏi đúng người.</td><td>Chủ động nêu workaround, ETA, rủi ro.</td><td>Gỡ block xuyên team.</td><td>Gỡ block cho cả team.</td><td>Gỡ block giữa business, kỹ thuật, security, vendor.</td></tr>
+            <tr><td>Cập nhật trạng thái</td><td>Khi được hỏi.</td><td>Chủ động trong team.</td><td>Báo tiến độ, rủi ro, thay đổi kế hoạch sớm.</td><td>Đồng bộ nhiều team.</td><td>Tạo nhịp update cho team.</td><td>Đồng bộ stakeholder kỹ thuật và phi kỹ thuật.</td></tr>
+            <tr><td>Production</td><td>Hiểu deploy cơ bản.</td><td>Debug lỗi trong phạm vi feature.</td><td>Làm chủ health, alert, incident, rollback.</td><td>Định hình tiêu chuẩn vận hành.</td><td>Đảm bảo incident có học hỏi.</td><td>Thiết kế operability ngay từ đầu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="recognize">
+      <div class="section-head">
+        <h2>Dấu hiệu nhận biết</h2>
+        <p class="section-note">Nhìn vào hành vi lặp lại trong công việc hằng ngày, không chỉ nhìn vào một dự án thành công.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level/vai trò</th><th>Dấu hiệu tích cực</th><th>Dấu hiệu chưa tới</th></tr></thead>
+          <tbody>
+            <tr><td>Junior</td><td>Hoàn thành task nhỏ, hỏi sớm khi kẹt, học nhanh từ review.</td><td>Im lặng khi block, copy code không hiểu, chỉ chạy happy path.</td></tr>
+            <tr><td>Middle</td><td>Tự xử lý feature vừa phải, chia nhỏ việc, phối hợp tốt với QA/PM.</td><td>Chỉ làm đúng ticket, ít nhìn tác động hệ thống, chưa cảnh báo rủi ro.</td></tr>
+            <tr><td>Senior</td><td>Nhận mục tiêu mơ hồ và trả về kế hoạch rõ; review giúp người khác tốt lên.</td><td>Chỉ muốn code; né design doc; tạo bất ngờ vào phút cuối.</td></tr>
+            <tr><td>Staff</td><td>Nhìn thấy vấn đề chung giữa nhiều team; tạo chuẩn dùng lại.</td><td>Làm Senior mạnh hơn nhưng phạm vi vẫn trong một team.</td></tr>
+            <tr><td>Principal</td><td>Định hình chiến lược dài hạn; xử lý quyết định khó đảo ngược.</td><td>Quá xa thực tế delivery; nguyên tắc đưa ra nhưng team không dùng được.</td></tr>
+            <tr><td>Tech Lead</td><td>Team ship ổn định hơn; người trong team phát triển; direction rõ.</td><td>Ôm ticket khó, trở thành người duy nhất biết mọi thứ.</td></tr>
+            <tr><td>Solution Architect</td><td>Giải pháp có NFR, chi phí, rủi ro, vận hành, owner; team build được.</td><td>Sơ đồ đẹp nhưng thiếu số liệu, thiếu owner, thiếu đồng thuận.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="promotion">
+      <div class="section-head">
+        <h2>Cần chứng minh gì để lên bước tiếp theo?</h2>
+        <p class="section-note">Promotion tốt nhất nên dựa trên bằng chứng đã xảy ra, không chỉ dựa trên tiềm năng.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Từ</th><th>Lên</th><th>Cần chứng minh</th></tr></thead>
+          <tbody>
+            <tr><td>Junior</td><td>Middle</td><td>Tự hoàn thành feature nhỏ hoặc task vừa; biết test; biết hỏi đúng; không cần cầm tay từng bước.</td></tr>
+            <tr><td>Middle</td><td>Senior</td><td>Làm chủ vấn đề end-to-end; xử lý mơ hồ; giao tiếp rủi ro; nâng chất lượng qua review/mentoring.</td></tr>
+            <tr><td>Senior</td><td>Staff</td><td>Ảnh hưởng vượt khỏi team; tạo pattern/standard dùng lại; giải quyết vấn đề hệ thống hoặc tổ chức.</td></tr>
+            <tr><td>Staff</td><td>Principal</td><td>Định hình chiến lược dài hạn; xử lý quyết định nền tảng; tạo đòn bẩy cho nhiều team.</td></tr>
+            <tr><td>Senior</td><td>Tech Lead</td><td>Định hướng team, phân việc đúng người, coach, xử lý xung đột, cân bằng delivery và sức khỏe kỹ thuật.</td></tr>
+            <tr><td>Senior/Staff</td><td>Solution Architect</td><td>Discovery tốt, viết NFR rõ, thiết kế end-to-end, quản trị stakeholder, nói được chi phí/rủi ro/vận hành.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-head">
+        <h2>Checklist tự đánh giá</h2>
+        <p class="section-note">Chọn mức hiện tại cho từng năng lực. Điểm chỉ để gợi ý thảo luận, không phải kết luận tuyệt đối.</p>
+      </div>
+      <div class="grid two">
+        <div class="panel pad quiz" id="quizBox">
+          <div class="quiz-row" data-skill="Ownership">
+            <div class="question">Tôi kéo việc đến kết quả cuối thay vì chỉ xong phần code.</div>
+            <label class="option"><input type="radio" name="q1" value="0">Chưa có</label>
+            <label class="option"><input type="radio" name="q1" value="1">Đang có</label>
+            <label class="option"><input type="radio" name="q1" value="2">Ổn định</label>
+            <label class="option"><input type="radio" name="q1" value="3">Vượt</label>
+          </div>
+          <div class="quiz-row" data-skill="Mơ hồ">
+            <div class="question">Tôi tự làm rõ yêu cầu, rủi ro, owner và bước tiếp theo.</div>
+            <label class="option"><input type="radio" name="q2" value="0">Chưa có</label>
+            <label class="option"><input type="radio" name="q2" value="1">Đang có</label>
+            <label class="option"><input type="radio" name="q2" value="2">Ổn định</label>
+            <label class="option"><input type="radio" name="q2" value="3">Vượt</label>
+          </div>
+          <div class="quiz-row" data-skill="Chất lượng">
+            <div class="question">Code, test và design của tôi giúp người sau dễ bảo trì hơn.</div>
+            <label class="option"><input type="radio" name="q3" value="0">Chưa có</label>
+            <label class="option"><input type="radio" name="q3" value="1">Đang có</label>
+            <label class="option"><input type="radio" name="q3" value="2">Ổn định</label>
+            <label class="option"><input type="radio" name="q3" value="3">Vượt</label>
+          </div>
+          <div class="quiz-row" data-skill="Giao tiếp">
+            <div class="question">Tôi báo rủi ro, thay đổi estimate và quyết định quan trọng đủ sớm.</div>
+            <label class="option"><input type="radio" name="q4" value="0">Chưa có</label>
+            <label class="option"><input type="radio" name="q4" value="1">Đang có</label>
+            <label class="option"><input type="radio" name="q4" value="2">Ổn định</label>
+            <label class="option"><input type="radio" name="q4" value="3">Vượt</label>
+          </div>
+          <div class="quiz-row" data-skill="Mentoring">
+            <div class="question">Tôi giúp người khác tốt lên qua review, hướng dẫn và phản hồi.</div>
+            <label class="option"><input type="radio" name="q5" value="0">Chưa có</label>
+            <label class="option"><input type="radio" name="q5" value="1">Đang có</label>
+            <label class="option"><input type="radio" name="q5" value="2">Ổn định</label>
+            <label class="option"><input type="radio" name="q5" value="3">Vượt</label>
+          </div>
+          <div class="quiz-row" data-skill="Business">
+            <div class="question">Tôi hiểu tác động sản phẩm, chi phí và rủi ro của quyết định kỹ thuật.</div>
+            <label class="option"><input type="radio" name="q6" value="0">Chưa có</label>
+            <label class="option"><input type="radio" name="q6" value="1">Đang có</label>
+            <label class="option"><input type="radio" name="q6" value="2">Ổn định</label>
+            <label class="option"><input type="radio" name="q6" value="3">Vượt</label>
+          </div>
+        </div>
+        <aside class="score">
+          <span>Điểm tự đánh giá</span>
+          <strong id="scoreValue">0/18</strong>
+          <div id="scoreText">Hãy chọn một mức cho từng dòng để nhận gợi ý.</div>
+          <div class="callout">
+            <strong style="font-size:18px;color:#1d1d1f;">Cách hiểu nhanh</strong>
+            <p style="margin:8px 0 0;color:#424245;">Điểm thấp không xấu. Nó chỉ nói bạn đang có vùng phát triển rõ hơn. Điều quan trọng là có bằng chứng công việc thật cho level mình muốn đạt.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="paths">
+      <div class="section-head">
+        <h2>Lộ trình phát triển</h2>
+        <p class="section-note">Ba hướng thường gặp sau Senior. Có thể chuyển hướng, nhưng mỗi hướng cần bằng chứng khác nhau.</p>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <span class="tag">Hướng 1</span>
+          <h3>IC chuyên sâu</h3>
+          <p class="muted">Từ Senior vững đến Staff/Principal: tạo chuẩn kỹ thuật, pattern dùng lại, roadmap dài hạn và quyết định nền tảng.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Hướng 2</span>
+          <h3>Tech Lead</h3>
+          <p class="muted">Từ Senior chuẩn bị lead đến Tech Lead vững: direction, planning, coaching, delivery ổn định và team không phụ thuộc vào một người.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Hướng 3</span>
+          <h3>Solution Architect</h3>
+          <p class="muted">Từ Senior/Staff sang SA: discovery, NFR, chi phí, bảo mật, vận hành, stakeholder và handoff rõ cho delivery team.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mistakes">
+      <div class="section-head">
+        <h2>Lỗi khiến bị kẹt level</h2>
+        <p class="section-note">Đây là các mẫu hành vi thường làm người giỏi kỹ thuật bị chững lại.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level/vai trò</th><th>Lỗi phổ biến</th><th>Cách sửa</th></tr></thead>
+          <tbody>
+            <tr><td>Junior</td><td>Chờ hướng dẫn quá lâu.</td><td>Báo block sớm, đưa ra điều đã thử, hỏi câu cụ thể.</td></tr>
+            <tr><td>Middle</td><td>Làm tốt task nhưng không nhìn bối cảnh.</td><td>Luôn hỏi: việc này phục vụ mục tiêu nào, ai bị ảnh hưởng?</td></tr>
+            <tr><td>Senior</td><td>Tưởng senior là code nhanh hơn.</td><td>Chuyển từ xong ticket sang làm chủ kết quả.</td></tr>
+            <tr><td>Staff</td><td>Tự làm thay vì tạo hệ thống cho người khác làm tốt.</td><td>Tạo chuẩn, tài liệu, pattern, forum review, roadmap cải thiện.</td></tr>
+            <tr><td>Tech Lead</td><td>Ôm việc khó vì mình làm nhanh hơn.</td><td>Giao việc để người khác lớn lên, chỉ tự làm phần thật sự unblock nhiều người.</td></tr>
+            <tr><td>Solution Architect</td><td>Thiết kế theo công nghệ mình thích.</td><td>Bắt đầu từ vấn đề, constraint, NFR, năng lực vận hành và chi phí.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Tổng hợp và Việt hóa từ các bài Viblo về Senior Software Engineer, Tech Lead và Solution Architect. Bản đầy đủ dạng Markdown nằm trong cùng repository.</p>
+    <p><a href="https://viblo.asia/p/the-senior-software-engineer-playbook-from-good-coder-to-high-impact-engineer-part-1-1QLxnpRd4Aw">Senior Software Engineer</a> · <a href="https://viblo.asia/p/the-tech-lead-playbook-from-best-ic-to-multiplier-part-1-wd43EZOKLX9">Tech Lead</a> · <a href="https://viblo.asia/p/the-solution-architect-playbook-from-best-designer-to-best-bridge-part-1-13VM9D2QVY7">Solution Architect</a></p>
+  </footer>
+
+  <script>
+    const scoreValue = document.querySelector("#scoreValue");
+    const scoreText = document.querySelector("#scoreText");
+    const quizBox = document.querySelector("#quizBox");
+
+    function updateScore() {
+      const checked = [...quizBox.querySelectorAll("input:checked")];
+      const score = checked.reduce((sum, input) => sum + Number(input.value), 0);
+      scoreValue.textContent = `${score}/18`;
+
+      if (checked.length < 6) {
+        scoreText.textContent = "Hãy chọn một mức cho từng dòng để nhận gợi ý.";
+      } else if (score <= 6) {
+        scoreText.textContent = "Bạn có nhiều vùng đang hình thành. Hãy ưu tiên ownership, hỏi đúng và giao tiếp rủi ro sớm.";
+      } else if (score <= 11) {
+        scoreText.textContent = "Bạn đang gần Middle vững hoặc Senior mới. Bước tiếp theo là tăng phạm vi ảnh hưởng và mentoring.";
+      } else if (score <= 15) {
+        scoreText.textContent = "Bạn có nhiều dấu hiệu Senior vững. Hãy chọn hướng phát triển: IC sâu, Tech Lead hoặc Solution Architect.";
+      } else {
+        scoreText.textContent = "Bạn đang thể hiện ảnh hưởng vượt team. Hãy gom bằng chứng tác động và chọn hướng Staff/Lead/Architect rõ hơn.";
+      }
+    }
+
+    quizBox.addEventListener("change", updateScore);
+  </script>
+</body>
+</html>
